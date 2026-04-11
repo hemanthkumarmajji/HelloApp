@@ -1,14 +1,24 @@
 public class HelloApp {
     public static void main(String[] args) {
-        if (args.length > 0) {
-            // This is the magic "glue". It takes all the names in args
-            // and joins them together with a comma and a space.
-            String allNames = String.join(", ", args);
-            
-            System.out.println("Hello, " + allNames + "!");
-        } else {
-            // The default fallback we built in UC3
+        // If there are no arguments, print the default
+        if (args.length == 0) {
             System.out.println("Hello, World!");
+        } else {
+            // Create a construction zone for our names
+            StringBuilder names = new StringBuilder();
+            
+            // The Enhanced For Loop: "For every 'name' inside our 'args' list..."
+            for (String name : args) {
+                // If we already have a name in our builder, add a comma and space first
+                if (names.length() > 0) {
+                    names.append(", ");
+                }
+                // Stick the new name onto the end
+                names.append(name);
+            }
+            
+            // Print the final built message
+            System.out.println("Hello, " + names.toString() + "!");
         }
     }
 }
